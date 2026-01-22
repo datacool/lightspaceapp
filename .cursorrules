@@ -1,0 +1,158 @@
+# Interactive Grocery Mobile App - Cursor Rules
+
+## 프로젝트 개요
+- **프로젝트명**: Interactive Grocery Mobile App
+- **기술 스택**: React 18.3.1 + TypeScript + Vite 6.3.5
+- **UI 프레임워크**: Radix UI + shadcn/ui 스타일 컴포넌트
+- **스타일링**: Tailwind CSS v4
+- **애니메이션**: Framer Motion
+- **폼 관리**: React Hook Form
+- **타입**: TypeScript (엄격 모드)
+
+## 코딩 스타일 및 컨벤션
+
+### TypeScript
+- 모든 컴포넌트와 함수에 명시적 타입 정의 사용
+- `interface`를 사용하여 props와 데이터 구조 정의
+- `type`을 사용하여 유니온 타입이나 리터럴 타입 정의
+- `any` 타입 사용 금지, `unknown` 사용 권장
+- 옵셔널 체이닝(`?.`)과 nullish coalescing(`??`) 적극 활용
+
+### React 컴포넌트
+- 함수형 컴포넌트만 사용 (클래스 컴포넌트 금지)
+- `export default function` 형식 사용
+- 컴포넌트명은 PascalCase
+- Props 인터페이스는 `ComponentNameProps` 형식으로 명명
+- Props는 구조 분해 할당으로 받기
+- React Hooks 사용: `useState`, `useMemo`, `useCallback` 등
+
+### 파일 구조
+```
+src/
+├── components/          # 페이지 및 기능 컴포넌트
+│   ├── ui/            # 재사용 가능한 UI 컴포넌트 (shadcn/ui)
+│   ├── shared/        # 공유 컴포넌트
+│   └── figma/         # Figma 관련 컴포넌트
+├── assets/            # 이미지 및 정적 리소스
+├── imports/           # Figma에서 생성된 컴포넌트
+├── styles/            # 전역 스타일
+└── App.tsx            # 메인 앱 컴포넌트
+```
+
+### 컴포넌트 작성 규칙
+1. **컴포넌트 파일명**: PascalCase (예: `ProductListPage.tsx`)
+2. **Props 인터페이스**: 컴포넌트 위에 정의
+3. **컴포넌트 구조**:
+   ```typescript
+   interface ComponentProps {
+     // props 정의
+   }
+   
+   export default function ComponentName({
+     prop1,
+     prop2
+   }: ComponentProps) {
+     // 로직
+     return (
+       // JSX
+     );
+   }
+   ```
+
+### 상태 관리
+- React `useState` 사용
+- 복잡한 상태는 `useReducer` 고려
+- 전역 상태가 필요한 경우 Context API 사용
+- 상태 업데이트는 불변성 유지 (spread operator, map 등)
+
+### 스타일링 (Tailwind CSS)
+- Tailwind CSS 유틸리티 클래스 우선 사용
+- 인라인 스타일 최소화
+- 커스텀 클래스는 `clsx` 또는 `cn` 유틸리티 사용
+- 반응형 디자인: 모바일 우선 (현재 프로젝트는 모바일 전용)
+- 색상: CSS 변수 사용 (`--color-*`, `--background`, `--foreground` 등)
+- 다크 모드 지원 고려 (현재는 라이트 모드만 사용 중)
+
+### 네이밍 컨벤션
+- **변수/함수**: camelCase
+- **컴포넌트**: PascalCase
+- **상수**: UPPER_SNAKE_CASE
+- **타입/인터페이스**: PascalCase
+- **파일명**: 컴포넌트는 PascalCase, 유틸리티는 camelCase
+- **이벤트 핸들러**: `on` 접두사 (예: `onClick`, `onChange`)
+- **Boolean 변수**: `is`, `has`, `should` 접두사 (예: `isOpen`, `hasError`)
+
+### 이미지 및 에셋
+- 이미지는 `src/assets/` 디렉토리에 저장
+- Figma 에셋은 `figma:asset/` alias 사용
+- 이미지 import는 명확한 이름 사용 (예: `imgRectangle6538`)
+- 이미지 에러 처리: `ImageWithFallback` 컴포넌트 사용
+
+### 코드 품질
+- 컴포넌트는 단일 책임 원칙 준수
+- 재사용 가능한 로직은 커스텀 훅으로 분리
+- 긴 컴포넌트는 작은 하위 컴포넌트로 분리
+- 주석은 복잡한 로직에만 사용, 코드 자체가 설명적이어야 함
+- 매직 넘버/문자열은 상수로 추출
+
+### 성능 최적화
+- `useMemo`로 계산 비용이 큰 값 메모이제이션
+- `useCallback`으로 함수 메모이제이션 (필요한 경우)
+- 리스트 렌더링 시 적절한 `key` prop 사용
+- 불필요한 리렌더링 방지
+
+### 에러 처리
+- 에러 바운더리 구현 고려
+- 폼 유효성 검사는 React Hook Form 사용
+- 사용자 친화적인 에러 메시지 표시
+
+### 접근성 (A11y)
+- 시맨틱 HTML 사용
+- ARIA 속성 적절히 사용
+- 키보드 네비게이션 지원
+- Radix UI 컴포넌트는 기본적으로 접근성 지원
+
+## 특정 패턴
+
+### 페이지 컴포넌트
+- 각 페이지는 독립적인 컴포넌트로 구성
+- Props로 필요한 데이터와 핸들러 받기
+- 상태는 상위 컴포넌트(App.tsx)에서 관리
+
+### UI 컴포넌트 (shadcn/ui)
+- `src/components/ui/` 디렉토리의 컴포넌트는 수정하지 않음
+- 필요시 확장하여 사용
+- `cn` 유틸리티로 클래스 병합
+
+### 모바일 최적화
+- 화면 크기: 393px × 852px (iPhone 16 모형)
+- 터치 타겟 최소 크기: 44px × 44px
+- 스크롤 가능한 영역 적절히 구현
+
+## 금지 사항
+- ❌ `any` 타입 사용
+- ❌ 클래스 컴포넌트 사용
+- ❌ 인라인 스타일 남용
+- ❌ 하드코딩된 값 (매직 넘버/문자열)
+- ❌ 중첩된 삼항 연산자 (가독성 저하)
+- ❌ console.log 남용 (개발용으로만 사용)
+
+## 권장 사항
+- ✅ TypeScript 엄격 모드 준수
+- ✅ 컴포넌트 단위 테스트 작성
+- ✅ 접근성 고려
+- ✅ 반응형 디자인 고려 (향후 확장 가능성)
+- ✅ 코드 리뷰 및 리팩토링
+
+## 개발 워크플로우
+1. 기능 개발 전 컴포넌트 구조 설계
+2. TypeScript 타입 먼저 정의
+3. 컴포넌트 구현
+4. 스타일링 적용
+5. 테스트 및 검증
+
+## 참고
+- Vite 개발 서버: `npm run dev` (포트 3000)
+- 빌드: `npm run build`
+- 프로젝트는 Figma 디자인을 기반으로 구현됨
+- 모바일 웹 앱 프로토타입
